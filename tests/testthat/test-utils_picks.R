@@ -1,49 +1,3 @@
-describe("create_picks_helpers", {
-  it("returns itself when it is already a pick object with dataset", {
-    pick <- create_picks_helper(
-      dataset = teal.picks::datasets("else"),
-      teal.picks::picks(teal.picks::datasets("dataset"), teal.picks::variables())
-    )
-    expect_s3_class(pick, "picks")
-    expect_equal(pick$dataset, teal.picks::datasets("dataset"))
-  })
-  it("fills the dataset element when it receives a picks object", {
-    pick <- create_picks_helper(
-      dataset = teal.picks::datasets("else"),
-      teal.picks::picks(teal.picks::variables(), check_dataset = FALSE)
-    )
-    expect_s3_class(pick, "picks")
-    expect_equal(pick$dataset, teal.picks::datasets("else"))
-  })
-  it("creates a pick object with dataset", {
-    pick <- create_picks_helper(
-      dataset = teal.picks::datasets("else"),
-      teal.picks::datasets("dataset")
-    )
-    expect_s3_class(pick, "picks")
-    expect_equal(pick$dataset, teal.picks::datasets("dataset"))
-  })
-
-  it("creates a pick object with dataset and variables", {
-    pick <- create_picks_helper(
-      dataset = teal.picks::datasets("else"),
-      teal.picks::picks(teal.picks::datasets("dataset"), teal.picks::variables())
-    )
-    expect_s3_class(pick, "picks")
-    expect_equal(pick$dataset, teal.picks::datasets("dataset"))
-  })
-
-  it("throws an error when arguments are not supported", {
-    expect_error(
-      create_picks_helper(
-        dataset = teal.picks::datasets("else"),
-        "unsupported_argument"
-      ),
-      "Assertion on 'x' failed"
-    )
-  })
-})
-
 describe("migrate_choices_selected_to_variables", {
   it("returns picks objects unchanged", {
     x <- teal.picks::picks(teal.picks::datasets("ADLB", "ADLB"), teal.picks::variables("AVAL", "AVAL"))
@@ -142,19 +96,5 @@ describe("force_pick_selection", {
     )
     expect_warning(y <- force_pick_selection(x, multiple = TRUE), "accepts only a multiple variable selection")
     expect_true(teal.picks::is_pick_multiple(y$variables))
-  })
-})
-
-describe(".picks_datanames", {
-  it("returns the unique dataset names of all picks", {
-    x <- teal.picks::picks(teal.picks::datasets("ADLB", "ADLB"), teal.picks::variables("AVAL", "AVAL"))
-    y <- teal.picks::picks(teal.picks::datasets(c("ADSL", "ADLB"), "ADSL"), teal.picks::variables("ARM", "ARM"))
-    expect_setequal(.picks_datanames(x, y), c("ADLB", "ADSL"))
-  })
-
-  it("returns 'all' when a dataset choice is delayed", {
-    x <- teal.picks::picks(teal.picks::datasets("ADLB", "ADLB"), teal.picks::variables("AVAL", "AVAL"))
-    y <- teal.picks::picks(teal.picks::datasets(), teal.picks::variables())
-    expect_identical(.picks_datanames(x, y), "all")
   })
 })

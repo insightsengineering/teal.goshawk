@@ -225,9 +225,9 @@ tm_g_gh_boxplot <- function(label,
   if (inherits(param, "choices_selected")) {
     stopifnot("param_var is necessary when providing param with `choices_selected()`. Consider moving to `param = teal.picks::picks(...)`" = inherits(param_var, "variables")) # nolint: line_length_linter.
     param <- migrate_choices_selected_to_values(param)
-    param <- create_picks_helper(teal.picks::datasets(dataname, dataname), param_var, param)
+    param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), param_var, param)
   } else {
-    param <- create_picks_helper(teal.picks::datasets(dataname, dataname), param)
+    param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), param)
   }
 
   yaxis_var <- migrate_choices_selected_to_variables(yaxis_var)
@@ -237,10 +237,10 @@ tm_g_gh_boxplot <- function(label,
 
   teal.picks::assert_last_level(param, "values")
 
-  yaxis_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), yaxis_var)
-  xaxis_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), xaxis_var)
-  facet_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), facet_var)
-  trt_group <- create_picks_helper(teal.picks::datasets(dataname, dataname), trt_group)
+  yaxis_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), yaxis_var)
+  xaxis_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), xaxis_var)
+  facet_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), facet_var)
+  trt_group <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), trt_group)
 
   param <- force_pick_selection(param, which = "values")
   yaxis_var <- force_pick_selection(yaxis_var, which = "variables")
