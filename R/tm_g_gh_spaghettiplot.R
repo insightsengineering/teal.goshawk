@@ -113,7 +113,7 @@
 #'         paste(">", round(runif(1, min = 70, max = 75))),
 #'         LBSTRESC
 #'       )
-#'    ) %>%
+#'     ) %>%
 #'     ungroup()
 #'   attr(ADLB[["ARM"]], "label") <- .var_labels[["ARM"]]
 #'   attr(ADLB[["ACTARM"]], "label") <- .var_labels[["ACTARM"]]
