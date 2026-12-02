@@ -86,8 +86,9 @@ describe("srv_arbitrary_lines", {
       session$setInputs(line_arb = "1, 2, 3", line_arb_label = "a, b", line_arb_color = "")
       expect_match(
         validation_messages(iv_r()),
-        "number of labels should be equal to 1, the number of lines \\(3\\)",
-        all = FALSE
+        "number of labels should be equal to 1, the number of lines (3)",
+        all = FALSE,
+        fixed = TRUE
       )
     })
   })
