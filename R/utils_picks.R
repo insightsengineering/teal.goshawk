@@ -112,36 +112,6 @@ migrate_choices_selected_to_values <- function(x, # nolint: object_length_linter
   x
 }
 
-#' Supports the creation of picks object that does not override a dataset if already exists
-#' @param datasets ([`teal.picks::datasets()`] object) to use if `x` does not already have a dataset.
-#' @param x (`pick` or `picks` object) to ensure has a dataset.
-#' @return a `picks` object with a dataset, either from `x` or from `datasets`.
-#' @keywords internal
-#' @noRd
-create_picks_helper <- function(datasets = NULL, x, ...) {
-  if ((inherits(x, "picks") && !is.null(x$datasets) || is.null(x))) {
-    return(x)
-  }
-  checkmate::assert_class(datasets, "datasets", null.ok = FALSE)
-  checkmate::assert_multi_class(x, c("pick", "picks"))
-  dots <- rlang::dots_list(...)
-  checkmate::assert_list(dots, types = c("pick", "picks"), .var.name = "...")
-
-  if (inherits(x, "picks")) {
-    picks_args <- c(list(datasets, x$variables, x$values), dots)
-    do.call(
-      teal.picks::picks,
-      picks_args[vapply(picks_args, Negate(is.null), logical(1L))]
-    )
-  } else if (inherits(x, "pick")) {
-    picks_args <- c(list(x), dots)
-    if (!any(vapply(picks_args, inherits, logical(1L), "datasets"))) {
-      picks_args <- c(list(datasets), picks_args)
-    }
-    do.call(teal.picks::picks, picks_args)
-  }
-}
-
 #' Force a picks variable selection to single or multiple selection (internal)
 #'
 #' Warns when `pick$variables` allows multiple selection and coerces the
