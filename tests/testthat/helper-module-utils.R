@@ -112,13 +112,13 @@ code_of <- function(q) {
   paste(teal.code::get_code(q), collapse = "\n")
 }
 
-#' Wrap a module server so that inputs exist before it starts.
-#'
-#' In a running app the browser sends the initial input values before the server function
-#' is called. `shiny::testServer()` only allows setting inputs after the module has started,
-#' which fails for modules that read inputs while initializing.
-#' @param server (`function`) module server function.
-#' @param inputs (`list`) named list of initial (non-namespaced) inputs.
+# Wrap a module server so that inputs exist before it starts.
+#
+# In a running app the browser sends the initial input values before the server function
+# is called. `shiny::testServer()` only allows setting inputs after the module has started,
+# which fails for modules that read inputs while initializing.
+# @param server (`function`) module server function.
+# @param inputs (`list`) named list of initial (non-namespaced) inputs.
 with_initial_inputs <- function(server, inputs) {
   function(id, ...) {
     session <- shiny::getDefaultReactiveDomain()
