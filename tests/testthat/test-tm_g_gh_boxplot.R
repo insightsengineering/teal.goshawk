@@ -412,7 +412,6 @@ describe("boxplot handles colors for hline", {
       )
       session$elapse(2000)
       session$flushReact()
-      browser()
       expect_no_error(create_plot())
     })
   })
