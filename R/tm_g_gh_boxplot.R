@@ -251,7 +251,7 @@ tm_g_gh_boxplot <- function(label,
 
   module(
     label = label,
-    datanames = .picks_datanames(param, yaxis_var, xaxis_var, facet_var, trt_group),
+    datanames = teal.picks::picks_datanames(param, yaxis_var, xaxis_var, facet_var, trt_group),
     server = srv_g_boxplot,
     server_args = args[names(args) %in% names(formals(srv_g_boxplot))],
     ui = ui_g_boxplot,

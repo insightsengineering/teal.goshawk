@@ -366,7 +366,7 @@ tm_g_gh_correlationplot <- function(label,
 
   module(
     label = label,
-    datanames = .picks_datanames(xaxis_param, xaxis_var, yaxis_param, yaxis_var, trt_group),
+    datanames = teal.picks::picks_datanames(xaxis_param, xaxis_var, yaxis_param, yaxis_var, trt_group),
     server = srv_g_correlationplot,
     server_args = args[names(args) %in% names(formals(srv_g_correlationplot))],
     ui = ui_g_correlationplot,

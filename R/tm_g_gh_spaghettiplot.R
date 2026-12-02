@@ -286,7 +286,7 @@ tm_g_gh_spaghettiplot <- function(label,
 
   module(
     label = label,
-    datanames = .picks_datanames(param, xaxis_var, yaxis_var, trt_group),
+    datanames = teal.picks::picks_datanames(param, xaxis_var, yaxis_var, trt_group),
     server = srv_g_spaghettiplot,
     server_args = args[names(args) %in% names(formals(srv_g_spaghettiplot))],
     ui = g_ui_spaghettiplot,

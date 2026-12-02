@@ -225,7 +225,7 @@ tm_g_gh_density_distribution_plot <- function(label, # nolint: object_length_lin
 
   module(
     label = label,
-    datanames = .picks_datanames(param, xaxis_var, trt_group),
+    datanames = teal.picks::picks_datanames(param, xaxis_var, trt_group),
     server = srv_g_density_distribution_plot,
     server_args = args[names(args) %in% names(formals(srv_g_density_distribution_plot))],
     ui = ui_g_density_distribution_plot,

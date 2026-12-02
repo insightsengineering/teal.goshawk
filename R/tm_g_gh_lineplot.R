@@ -279,7 +279,7 @@ tm_g_gh_lineplot <- function(label,
 
   module(
     label = label,
-    datanames = .picks_datanames(param, xaxis_var, yaxis_var, trt_group),
+    datanames = teal.picks::picks_datanames(param, xaxis_var, yaxis_var, trt_group),
     server = srv_lineplot,
     server_args = args[names(args) %in% names(formals(srv_lineplot))],
     ui = ui_lineplot,
