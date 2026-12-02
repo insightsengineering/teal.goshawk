@@ -100,7 +100,6 @@
 #'       ANRLO = 30,
 #'       ANRHI = 75
 #'     ) %>%
-#'     rowwise() %>%
 #'     group_by(PARAMCD) %>%
 #'     mutate(
 #'       LBSTRESC = ifelse(

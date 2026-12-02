@@ -46,7 +46,6 @@ get_test_data <- function() {
         ANRLO = 50,
         ANRHI = 75
       ) %>%
-      rowwise() %>%
       group_by(PARAMCD) %>%
       mutate(
         LBSTRESC = ifelse(

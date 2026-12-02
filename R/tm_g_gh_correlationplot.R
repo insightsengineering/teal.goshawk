@@ -159,7 +159,6 @@
 #'         TRUE ~ NA_real_
 #'       )
 #'     ) %>%
-#'     rowwise() %>%
 #'     group_by(PARAMCD) %>%
 #'     mutate(
 #'       LBSTRESC = ifelse(
