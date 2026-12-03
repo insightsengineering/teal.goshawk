@@ -88,16 +88,15 @@ Here’s an example to showcase how you can edit an output of class
 `      ANRLO ``=`` ``50``,`\
 `      ANRHI ``=`` ``75`\
 `    ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`    `[`rowwise`](https://dplyr.tidyverse.org/reference/rowwise.html)`(``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
 `    `[`group_by`](https://dplyr.tidyverse.org/reference/group_by.html)`(``PARAMCD``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`    `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``LBSTRESC ``=`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(`\
-`      ``USUBJID`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`sample`](https://rdrr.io/r/base/sample.html)`(``USUBJID``, ``1``, replace ``=`` ``TRUE``)``,`\
-`      `[`paste`](https://rdrr.io/r/base/paste.html)`(``"<"``, `[`round`](https://rdrr.io/r/base/Round.html)`(`[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``1``, min ``=`` ``25``, max ``=`` ``30``)``)``)``, ``LBSTRESC`\
-`    ``)``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
-`    `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(``LBSTRESC ``=`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(`\
-`      ``USUBJID`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`sample`](https://rdrr.io/r/base/sample.html)`(``USUBJID``, ``1``, replace ``=`` ``TRUE``)``,`\
-`      `[`paste`](https://rdrr.io/r/base/paste.html)`(``">"``, `[`round`](https://rdrr.io/r/base/Round.html)`(`[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``1``, min ``=`` ``70``, max ``=`` ``75``)``)``)``, ``LBSTRESC`\
-`    ``)``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
+`    `[`mutate`](https://dplyr.tidyverse.org/reference/mutate.html)`(`\
+`      LBSTRESC ``=`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(`\
+`        ``USUBJID`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`sample`](https://rdrr.io/r/base/sample.html)`(``USUBJID``, ``1``, replace ``=`` ``TRUE``)``, `[`paste`](https://rdrr.io/r/base/paste.html)`(``"<"``, `[`round`](https://rdrr.io/r/base/Round.html)`(`[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``1``, min ``=`` ``25``, max ``=`` ``30``)``)``)``, ``LBSTRESC`\
+`      ``)``,`\
+`      LBSTRESC ``=`` `[`ifelse`](https://rdrr.io/r/base/ifelse.html)`(`\
+`        ``USUBJID`` `[`%in%`](https://rdrr.io/r/base/match.html)` `[`sample`](https://rdrr.io/r/base/sample.html)`(``USUBJID``, ``1``, replace ``=`` ``TRUE``)``, `[`paste`](https://rdrr.io/r/base/paste.html)`(``">"``, `[`round`](https://rdrr.io/r/base/Round.html)`(`[`runif`](https://rdrr.io/r/stats/Uniform.html)`(``1``, min ``=`` ``70``, max ``=`` ``75``)``)``)``, ``LBSTRESC`\
+`      ``)`\
+`    ``)`` `[`%>%`](https://magrittr.tidyverse.org/reference/pipe.html)\
 `    `[`ungroup`](https://dplyr.tidyverse.org/reference/group_by.html)`(``)`\
 `  ``# add LLOQ and ULOQ variables`\
 `  ``ALB_LOQS`` ``<-`` ``.h_identify_loq_values``(``ADLB``, ``"LOQFL"``)`\

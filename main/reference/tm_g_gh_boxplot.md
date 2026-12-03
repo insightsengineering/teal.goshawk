@@ -296,16 +296,19 @@ data <- within(data, {
       ANRLO = 50,
       ANRHI = 75
     ) %>%
-    rowwise() %>%
     group_by(PARAMCD) %>%
-    mutate(LBSTRESC = ifelse(
-      USUBJID %in% sample(USUBJID, 1, replace = TRUE),
-      paste("<", round(runif(1, min = 25, max = 30))), LBSTRESC
-    )) %>%
-    mutate(LBSTRESC = ifelse(
-      USUBJID %in% sample(USUBJID, 1, replace = TRUE),
-      paste(">", round(runif(1, min = 70, max = 75))), LBSTRESC
-    )) %>%
+    mutate(
+      LBSTRESC = ifelse(
+        USUBJID %in% sample(USUBJID, 1, replace = TRUE),
+        paste("<", round(runif(1, min = 25, max = 30))),
+        LBSTRESC
+      ),
+      LBSTRESC = ifelse(
+        USUBJID %in% sample(USUBJID, 1, replace = TRUE),
+        paste(">", round(runif(1, min = 70, max = 75))),
+        LBSTRESC
+      )
+    ) %>%
     ungroup()
 
   attr(ADLB[["ARM"]], "label") <- .var_labels[["ARM"]]
