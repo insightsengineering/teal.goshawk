@@ -243,9 +243,9 @@ tm_g_gh_lineplot <- function(label,
   if (inherits(param, "choices_selected")) {
     stopifnot("param_var is necessary when providing param with `choices_selected()`. Consider moving to `param = teal.picks::picks(...)`" = inherits(param_var, "variables")) # nolint: line_length_linter.
     param <- migrate_choices_selected_to_values(param)
-    param <- create_picks_helper(teal.picks::datasets(dataname, dataname), param_var, param)
+    param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), param_var, param)
   } else {
-    param <- create_picks_helper(teal.picks::datasets(dataname, dataname), param)
+    param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), param)
   }
 
   xaxis_var <- migrate_choices_selected_to_variables(xaxis_var)
@@ -260,9 +260,9 @@ tm_g_gh_lineplot <- function(label,
     migrate_choices_selected_to_variables(shape_choices, null.ok = TRUE)
   }
 
-  xaxis_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), xaxis_var)
-  yaxis_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), yaxis_var)
-  trt_group <- create_picks_helper(teal.picks::datasets(dataname, dataname), trt_group)
+  xaxis_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), xaxis_var)
+  yaxis_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), yaxis_var)
+  trt_group <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), trt_group)
 
   param <- force_pick_selection(param, which = "values")
   trt_group <- force_pick_selection(trt_group, which = "variables")
@@ -270,7 +270,7 @@ tm_g_gh_lineplot <- function(label,
   yaxis_var <- force_pick_selection(yaxis_var, which = "variables")
 
   if (!is.null(shape_choices)) {
-    shape_choices <- create_picks_helper(teal.picks::datasets(dataname, dataname), shape_choices)
+    shape_choices <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), shape_choices)
     shape_choices <- force_pick_selection(shape_choices, which = "variables")
     attr(shape_choices$variables, "allow-clear") <- TRUE # Enable clearance of selection
   }
@@ -279,7 +279,7 @@ tm_g_gh_lineplot <- function(label,
 
   module(
     label = label,
-    datanames = .picks_datanames(param, xaxis_var, yaxis_var, trt_group),
+    datanames = teal.picks::picks_datanames(param, xaxis_var, yaxis_var, trt_group),
     server = srv_lineplot,
     server_args = args[names(args) %in% names(formals(srv_lineplot))],
     ui = ui_lineplot,

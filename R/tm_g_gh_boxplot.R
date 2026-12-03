@@ -92,16 +92,19 @@
 #'       ANRLO = 50,
 #'       ANRHI = 75
 #'     ) %>%
-#'     rowwise() %>%
 #'     group_by(PARAMCD) %>%
-#'     mutate(LBSTRESC = ifelse(
-#'       USUBJID %in% sample(USUBJID, 1, replace = TRUE),
-#'       paste("<", round(runif(1, min = 25, max = 30))), LBSTRESC
-#'     )) %>%
-#'     mutate(LBSTRESC = ifelse(
-#'       USUBJID %in% sample(USUBJID, 1, replace = TRUE),
-#'       paste(">", round(runif(1, min = 70, max = 75))), LBSTRESC
-#'     )) %>%
+#'     mutate(
+#'       LBSTRESC = ifelse(
+#'         USUBJID %in% sample(USUBJID, 1, replace = TRUE),
+#'         paste("<", round(runif(1, min = 25, max = 30))),
+#'         LBSTRESC
+#'       ),
+#'       LBSTRESC = ifelse(
+#'         USUBJID %in% sample(USUBJID, 1, replace = TRUE),
+#'         paste(">", round(runif(1, min = 70, max = 75))),
+#'         LBSTRESC
+#'       )
+#'     ) %>%
 #'     ungroup()
 #'
 #'   attr(ADLB[["ARM"]], "label") <- .var_labels[["ARM"]]
@@ -225,9 +228,9 @@ tm_g_gh_boxplot <- function(label,
   if (inherits(param, "choices_selected")) {
     stopifnot("param_var is necessary when providing param with `choices_selected()`. Consider moving to `param = teal.picks::picks(...)`" = inherits(param_var, "variables")) # nolint: line_length_linter.
     param <- migrate_choices_selected_to_values(param)
-    param <- create_picks_helper(teal.picks::datasets(dataname, dataname), param_var, param)
+    param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), param_var, param)
   } else {
-    param <- create_picks_helper(teal.picks::datasets(dataname, dataname), param)
+    param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), param)
   }
 
   yaxis_var <- migrate_choices_selected_to_variables(yaxis_var)
@@ -237,10 +240,10 @@ tm_g_gh_boxplot <- function(label,
 
   teal.picks::assert_last_level(param, "values")
 
-  yaxis_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), yaxis_var)
-  xaxis_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), xaxis_var)
-  facet_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), facet_var)
-  trt_group <- create_picks_helper(teal.picks::datasets(dataname, dataname), trt_group)
+  yaxis_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), yaxis_var)
+  xaxis_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), xaxis_var)
+  facet_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), facet_var)
+  trt_group <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), trt_group)
 
   param <- force_pick_selection(param, which = "values")
   yaxis_var <- force_pick_selection(yaxis_var, which = "variables")
@@ -252,7 +255,7 @@ tm_g_gh_boxplot <- function(label,
 
   module(
     label = label,
-    datanames = .picks_datanames(param, yaxis_var, xaxis_var, facet_var, trt_group),
+    datanames = teal.picks::picks_datanames(param, yaxis_var, xaxis_var, facet_var, trt_group),
     server = srv_g_boxplot,
     server_args = args[names(args) %in% names(formals(srv_g_boxplot))],
     ui = ui_g_boxplot,

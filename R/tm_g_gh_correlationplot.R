@@ -159,16 +159,19 @@
 #'         TRUE ~ NA_real_
 #'       )
 #'     ) %>%
-#'     rowwise() %>%
 #'     group_by(PARAMCD) %>%
-#'     mutate(LBSTRESC = ifelse(
-#'       USUBJID %in% sample(USUBJID, 1, replace = TRUE),
-#'       paste("<", round(runif(1, min = 25, max = 30))), LBSTRESC
-#'     )) %>%
-#'     mutate(LBSTRESC = ifelse(
-#'       USUBJID %in% sample(USUBJID, 1, replace = TRUE),
-#'       paste(">", round(runif(1, min = 70, max = 75))), LBSTRESC
-#'     )) %>%
+#'     mutate(
+#'       LBSTRESC = ifelse(
+#'         USUBJID %in% sample(USUBJID, 1, replace = TRUE),
+#'         paste("<", round(runif(1, min = 25, max = 30))),
+#'         LBSTRESC
+#'       ),
+#'       LBSTRESC = ifelse(
+#'         USUBJID %in% sample(USUBJID, 1, replace = TRUE),
+#'         paste(">", round(runif(1, min = 70, max = 75))),
+#'         LBSTRESC
+#'       )
+#'     ) %>%
 #'     ungroup()
 #'   attr(ADLB[["ARM"]], "label") <- .var_labels[["ARM"]]
 #'   attr(ADLB[["ANRHI"]], "label") <- "Analysis Normal Range Upper Limit"
@@ -331,17 +334,17 @@ tm_g_gh_correlationplot <- function(label,
   if (inherits(xaxis_param, "choices_selected")) {
     stopifnot("param_var is necessary when providing param with `choices_selected()`. Consider moving to `param = teal.picks::picks(...)`" = inherits(param_var, "variables")) # nolint: line_length_linter.
     xaxis_param <- migrate_choices_selected_to_values(xaxis_param)
-    xaxis_param <- create_picks_helper(teal.picks::datasets(dataname, dataname), param_var, xaxis_param)
+    xaxis_param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), param_var, xaxis_param)
   } else {
-    xaxis_param <- create_picks_helper(teal.picks::datasets(dataname, dataname), xaxis_param)
+    xaxis_param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), xaxis_param)
   }
 
   if (inherits(yaxis_param, "choices_selected")) {
     stopifnot("param_var is necessary when providing param with `choices_selected()`. Consider moving to `param = teal.picks::picks(...)`" = inherits(param_var, "variables")) # nolint: line_length_linter.
     yaxis_param <- migrate_choices_selected_to_values(yaxis_param)
-    yaxis_param <- create_picks_helper(teal.picks::datasets(dataname, dataname), param_var, yaxis_param)
+    yaxis_param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), param_var, yaxis_param)
   } else {
-    yaxis_param <- create_picks_helper(teal.picks::datasets(dataname, dataname), yaxis_param)
+    yaxis_param <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), yaxis_param)
   }
 
   # These 2 assertions should be moved to section above after "choices_selected" migration is removed
@@ -352,9 +355,9 @@ tm_g_gh_correlationplot <- function(label,
   yaxis_var <- migrate_choices_selected_to_variables(yaxis_var)
   trt_group <- migrate_choices_selected_to_variables(trt_group)
 
-  xaxis_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), xaxis_var)
-  yaxis_var <- create_picks_helper(teal.picks::datasets(dataname, dataname), yaxis_var)
-  trt_group <- create_picks_helper(teal.picks::datasets(dataname, dataname), trt_group)
+  xaxis_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), xaxis_var)
+  yaxis_var <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), yaxis_var)
+  trt_group <- teal.picks::ensure_picks_datasets(teal.picks::datasets(dataname, dataname), trt_group)
 
   # Defined  per module
   xaxis_param <- force_pick_selection(xaxis_param, which = "values")
@@ -367,7 +370,7 @@ tm_g_gh_correlationplot <- function(label,
 
   module(
     label = label,
-    datanames = .picks_datanames(xaxis_param, xaxis_var, yaxis_param, yaxis_var, trt_group),
+    datanames = teal.picks::picks_datanames(xaxis_param, xaxis_var, yaxis_param, yaxis_var, trt_group),
     server = srv_g_correlationplot,
     server_args = args[names(args) %in% names(formals(srv_g_correlationplot))],
     ui = ui_g_correlationplot,
