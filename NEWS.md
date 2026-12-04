@@ -1,8 +1,13 @@
-# teal.goshawk 0.6.1.9003
+# teal.goshawk 0.6.2
+
+### Miscellaneous
+
+* Increased test coverage of the package.
 
 # teal.goshawk 0.6.1
 
 ### Miscellaneous
+
 * We're adding the `@*release` selector to Remotes because `goshawk` is not available on CRAN. This gives teal.gallery an explicit GitHub reference for installing the released version of `goshawk` (#392).
 
 # teal.goshawk 0.6.0
