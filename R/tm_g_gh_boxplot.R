@@ -666,8 +666,6 @@ srv_g_boxplot <- function(id,
       } else {
         anl_sel[0, , drop = FALSE]
       }
-
-
     }), 800)
 
     output$brush_data <- DT::renderDataTable({
