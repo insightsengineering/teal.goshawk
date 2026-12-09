@@ -653,13 +653,21 @@ srv_g_boxplot <- function(id,
         req(facetv %in% names(ANL))
       }
 
-      teal.widgets::clean_brushedPoints(
-        dplyr::select(
-          ANL, "USUBJID", dplyr::all_of(c(trt_group_val, facetv)),
-          "AVISITCD", "PARAMCD", dplyr::all_of(c(xvar, yvar)), "LOQFL"
-        ),
-        boxplot_brush
+      anl_sel <- dplyr::select(
+        ANL, "USUBJID", dplyr::all_of(c(trt_group_val, facetv)),
+        "AVISITCD", "PARAMCD", dplyr::all_of(c(xvar, yvar)), "LOQFL"
       )
+
+      is_valid_brush <- is.list(boxplot_brush) &&
+        all(c("xmin", "xmax", "ymin", "ymax") %in% names(boxplot_brush)) &&
+        (is.null(boxplot_brush$mapping) || is.list(boxplot_brush$mapping))
+      if (is_valid_brush) {
+        teal.widgets::clean_brushedPoints(anl_sel, boxplot_brush)
+      } else {
+        anl_sel[0, , drop = FALSE]
+      }
+
+
     }), 800)
 
     output$brush_data <- DT::renderDataTable({

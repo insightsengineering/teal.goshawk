@@ -26,7 +26,7 @@ test_that("e2e - tm_g_gh_boxplot initializes and renders a plot", {
   withr::defer(app_driver$stop())
   app_driver$wait_for_idle(duration = 2000)
 
-  app_driver$expect_no_shiny_error()
+  verbose_expect_no_shiny_error(app_driver)
   app_driver$expect_no_validation_error()
   expect_match(
     app_driver$get_active_module_plot_output("boxplot"),
@@ -112,7 +112,7 @@ test_that("e2e - tm_g_gh_boxplot displays selected data points table", {
   )
 
   # Check that the app renders without errors
-  app_driver$expect_no_shiny_error()
+  verbose_expect_no_shiny_error(app_driver)
   app_driver$expect_no_validation_error()
 })
 
