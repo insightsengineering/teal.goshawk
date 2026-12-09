@@ -24,7 +24,7 @@ test_that("e2e - tm_g_gh_boxplot initializes and renders a plot", {
   skip_if_too_deep(5)
   app_driver <- tm_g_gh_boxplot_driver()
   withr::defer(app_driver$stop())
-  app_driver$wait_for_idle()
+  app_driver$wait_for_idle(duration = 2000)
 
   app_driver$expect_no_shiny_error()
   app_driver$expect_no_validation_error()
@@ -41,7 +41,7 @@ test_that(
     skip_if_too_deep(5)
     app_driver <- tm_g_gh_boxplot_driver()
     withr::defer(app_driver$stop())
-    app_driver$wait_for_idle()
+    app_driver$wait_for_idle(duration = 2000)
 
     expect_equal(
       app_driver$get_text("a.nav-link.active"),
@@ -74,7 +74,7 @@ describe("e2e - tm_g_gh_boxplot: changing pick changes plot and does not throw v
 
       app_driver <- tm_g_gh_boxplot_driver()
       withr::defer(app_driver$stop())
-      app_driver$wait_for_idle()
+      app_driver$wait_for_idle(duration = 2000)
       plot_before <- app_driver$get_active_module_plot_output("boxplot")
       set_teal_picks_slot(app_driver, pick_id, slot_name, new_value)
       app_driver$wait_for_idle(duration = 2000)
@@ -87,12 +87,12 @@ describe("e2e - tm_g_gh_boxplot: changing pick changes plot and does not throw v
   it("trt_group", {
     app_driver <- tm_g_gh_boxplot_driver()
     withr::defer(app_driver$stop())
-    app_driver$wait_for_idle()
+    app_driver$wait_for_idle(duration = 2000)
     plot_before <- app_driver$get_active_module_plot_output("boxplot")
     set_teal_picks_slot(app_driver, "trt_group", "variables", "ACTARM")
     set_teal_picks_slot(app_driver, "xaxis_var", "variables", "ACTARM")
     set_teal_picks_slot(app_driver, "facet_var", "variables", "ACTARM")
-    app_driver$wait_for_idle(duration = 2000, timeout = 60000)
+    app_driver$wait_for_idle(duration = 2000)
     expect_equal(get_teal_picks_slot(app_driver, "trt_group", "variables"), "ACTARM")
     expect_false(identical(plot_before, app_driver$get_active_module_plot_output("boxplot")))
     app_driver$expect_no_validation_error()
@@ -104,7 +104,7 @@ test_that("e2e - tm_g_gh_boxplot displays selected data points table", {
   skip_if_too_deep(5)
   app_driver <- tm_g_gh_boxplot_driver()
   withr::defer(app_driver$stop())
-  app_driver$wait_for_idle()
+  app_driver$wait_for_idle(duration = 2000)
 
   expect_match(
     app_driver$get_active_module_plot_output("boxplot"),
@@ -121,7 +121,7 @@ test_that("e2e - tm_g_gh_boxplot handles LoQ legend toggle", {
   skip_if_too_deep(5)
   app_driver <- tm_g_gh_boxplot_driver()
   withr::defer(app_driver$stop())
-  app_driver$wait_for_idle()
+  app_driver$wait_for_idle(duration = 2000)
 
   # Get the initial plot
   plot_initial <- app_driver$get_active_module_plot_output("boxplot")
@@ -140,7 +140,7 @@ test_that("e2e - tm_g_gh_boxplot respects plot height adjustment", {
   skip_if_too_deep(5)
   app_driver <- tm_g_gh_boxplot_driver()
   withr::defer(app_driver$stop())
-  app_driver$wait_for_idle()
+  app_driver$wait_for_idle(duration = 2000)
 
   # Verify plot is rendered
   expect_match(

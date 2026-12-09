@@ -103,7 +103,7 @@ set_teal_picks_slot <- function(app_driver, id, slot_name = c("variables", "data
     app_driver$run_js(sprintf("$('select#%s').selectpicker('val', %s);", id, json_parsed))
   }
   if (wait_) {
-    app_driver$wait_for_idle()
+    app_driver$wait_for_idle(duration = 2000)
   }
   all.equal(app_driver$get_values()$input[[id]], value, tolerance = 1e-15)
 }
