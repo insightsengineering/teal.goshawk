@@ -43,7 +43,7 @@ verbose_expect_no_shiny_error <- function(app_driver) {
   validation_elements <- app_driver$get_html(
     ".shiny-output-error:not(.shiny-output-error-validation)"
   )
-  if (!is.null(validation_elements) && nzchar(validation_elements)) {
+  if (length(validation_elements) > 0L) {
     print(app_driver$get_logs())
   }
   testthat::expect_null(validation_elements, info = "Shiny error is observed")
