@@ -669,6 +669,7 @@ srv_g_boxplot <- function(id,
     }), 800)
 
     output$brush_data <- DT::renderDataTable({
+      req(reactive_df())
       numeric_cols <- names(dplyr::select_if(reactive_df(), is.numeric))
 
       DT::datatable(reactive_df(),
