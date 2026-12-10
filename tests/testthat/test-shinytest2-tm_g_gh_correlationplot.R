@@ -28,9 +28,9 @@ test_that("e2e - tm_g_gh_correlationplot initializes and renders a plot", {
   skip_if_too_deep(5)
   app_driver <- tm_g_gh_boxplot_driver()
   withr::defer(app_driver$stop())
-  app_driver$wait_for_idle()
+  app_driver$wait_for_idle(duration = 2000)
 
-  app_driver$expect_no_shiny_error()
+  verbose_expect_no_shiny_error(app_driver)
   app_driver$expect_no_validation_error()
   expect_match(
     app_driver$get_active_module_plot_output("plot"),
@@ -49,7 +49,7 @@ test_that(
     skip_if_too_deep(5)
     app_driver <- tm_g_gh_boxplot_driver()
     withr::defer(app_driver$stop())
-    app_driver$wait_for_idle()
+    app_driver$wait_for_idle(duration = 2000)
 
     expect_equal(
       app_driver$get_text("a.nav-link.active"),
@@ -84,7 +84,7 @@ describe("e2e - tm_g_gh_correlationplot: changing pick changes plot and does not
 
       app_driver <- tm_g_gh_boxplot_driver()
       withr::defer(app_driver$stop())
-      app_driver$wait_for_idle()
+      app_driver$wait_for_idle(duration = 2000)
       plot_before <- app_driver$get_active_module_plot_output("plot")
       set_teal_picks_slot(app_driver, pick_id, slot_name, new_value)
       app_driver$wait_for_idle(duration = 2000)

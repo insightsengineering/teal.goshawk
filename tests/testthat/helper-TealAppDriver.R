@@ -12,7 +12,7 @@ withr::local_options(
     ),
     shinytest2.duration = getOption(
       "shinytest2.duration",
-      default = Sys.getenv("SHINYTEST2_DURATION", unset = 1.5 * 1000)
+      default = Sys.getenv("SHINYTEST2_DURATION", unset = 2 * 1000)
     )
   ),
   .local_envir = testthat::test_env()
@@ -22,7 +22,7 @@ init_teal_app_driver <- function(...) {
   testthat::with_mocked_bindings(
     {
       TealAppDriver <- getFromNamespace("TealAppDriver", "teal") # nolint: object_name.
-      TealAppDriver$new(teal::init(...))
+      TealAppDriver$new(teal::init(...), teal_options = list(shiny.fullstacktrace = TRUE))
     },
     shinyApp = function(ui, server, ...) {
       functionBody(server) <- bquote({
@@ -37,4 +37,15 @@ init_teal_app_driver <- function(...) {
     # hence why the package bindings that is changed is in {teal} and not {shiny}
     .package = "teal"
   )
+}
+
+# Helper that extends `expect_no_shiny_error` by printing logs if shiny errors are found
+verbose_expect_no_shiny_error <- function(app_driver) {
+  validation_elements <- app_driver$get_html(
+    ".shiny-output-error:not(.shiny-output-error-validation)"
+  )
+  if (length(validation_elements) > 0L) {
+    print(format(app_driver$get_logs()))
+  }
+  testthat::expect_null(validation_elements, info = "Shiny error is observed")
 }
