@@ -1,6 +1,10 @@
 # Changelog
 
-## teal.goshawk 0.6.1.9003
+## teal.goshawk 0.6.2
+
+#### Miscellaneous
+
+- Increased test coverage of the package.
 
 ## teal.goshawk 0.6.1
 
